@@ -28,7 +28,8 @@ The same code is available at https://github.com/XindiLIN/Semiparametric-Spatial
 │       ├── 03_fit_ipp.R                         # Fit the parametric and semiparametric models (sourced by 04 and 05)
 │       ├── 04_inference.R                       # Table 4 and the estimated nuisance function
 │       ├── 05_predict_and_plot.R                # National quantile maps of fitted intensity
-│       └── 06_zoom_maps.R                       # Alabama and California quantile maps
+│       ├── 06_zoom_maps.R                       # Alabama and California quantile maps
+│       └── 07_final_figures.R                   # Figures 1 and 2 as multi-panel files (panels A-D)
 ├── data/
 │   ├── PFAS/
 │   │   ├── IPP Ready Model Data.csv             # 8,910 PFAS measurements with covariates (model fitting)
@@ -51,16 +52,18 @@ The same code is available at https://github.com/XindiLIN/Semiparametric-Spatial
 | Supplementary Table 1, rows "mpl" | `Poisson_simulation.R` with `method = "mpl"` | `output/simulation/Table_1_poisson_simulation_results_mpl.csv` |
 | Supplementary Table 2, rows "mpl" | `LGCP_simulation.R` with `method = "mpl"` | `output/simulation/Table_2_lgcp_simulation_results_mpl.csv` |
 | Table 4 (PFAS inference) | `code/PFAS_analysis/04_inference.R` | `output/PFAS/Table_4_inference_results.csv` |
-| Figure 1, top (national quantile maps) | `code/PFAS_analysis/05_predict_and_plot.R` | `output/PFAS/intensity_map_parametric.png`, `output/PFAS/intensity_map_semiparametric.png` |
-| Figure 1, bottom left (measurement locations) | `code/PFAS_analysis/01_data_prep.R` | `output/PFAS/pfas_measurement_locations.png` |
-| Figure 1, bottom right (nuisance function) | `code/PFAS_analysis/04_inference.R` | `output/PFAS/nuisance_effect_median_earnings.png` |
-| Figure 2 (Alabama and California maps) | `code/PFAS_analysis/06_zoom_maps.R` | `output/PFAS/intensity_map_{parametric,semiparametric}_{Alabama,California}.png` |
+| Figure 1 (panels A-D, as in the paper) | `code/PFAS_analysis/07_final_figures.R` | `output/PFAS/fig1.tiff` |
+| Figure 2 (panels A-D, as in the paper) | `code/PFAS_analysis/07_final_figures.R` | `output/PFAS/fig2.tiff` |
+| Figure 1A-B (national quantile maps) | `code/PFAS_analysis/05_predict_and_plot.R` | `output/PFAS/intensity_map_parametric.png`, `output/PFAS/intensity_map_semiparametric.png` |
+| Figure 1C (measurement locations) | `code/PFAS_analysis/01_data_prep.R` | `output/PFAS/pfas_measurement_locations.png` |
+| Figure 1D (nuisance function) | `code/PFAS_analysis/04_inference.R` | `output/PFAS/nuisance_effect_median_earnings.png` |
+| Figure 2A-D (Alabama and California maps) | `code/PFAS_analysis/06_zoom_maps.R` | `output/PFAS/intensity_map_{parametric,semiparametric}_{Alabama,California}.png` |
 
 Notes:
 
 - The "logi" rows of Supplementary Tables 1 and 2 are the results in Tables 1 and 2. The "mpl" rows are obtained by setting `method = "mpl"` near the top of `Poisson_simulation.R` and `LGCP_simulation.R` and re-running the script. The output file name ends with the method, so the two runs do not overwrite each other.
 - In the simulation output files, `Bias` is multiplied by 100 and coverage probabilities are in percent, as in the paper. In the Table 2 file, columns ending in `_star` correspond to a known pair correlation function (columns marked `*` in Table 2).
-- Figures 1 and 2 in the paper are composites of the panels listed above.
+- `07_final_figures.R` assembles Figures 1 and 2 exactly as they appear in the paper. Steps 01-06 also save each panel as a separate file. All maps in both figures share one set of colour classes: quantiles of the fitted intensities of both models combined.
 
 ## Reproducing the results
 
@@ -94,6 +97,7 @@ source("code/PFAS_analysis/02_covariate_images.R")  # covariate images; saves ou
 source("code/PFAS_analysis/04_inference.R")         # Table 4 and nuisance function (sources 03_fit_ipp.R)
 source("code/PFAS_analysis/05_predict_and_plot.R")  # national maps (sources 03_fit_ipp.R); saves output/PFAS/national_grid.RData
 source("code/PFAS_analysis/06_zoom_maps.R")         # Alabama and California maps
+source("code/PFAS_analysis/07_final_figures.R")     # Figures 1 and 2 (sources 03_fit_ipp.R)
 ```
 
 The full pipeline takes about 25 minutes on a MacBook Pro. Step 2 (inverse-distance-weighted interpolation at 1 km resolution) takes about 22 minutes of that and only needs to be run once. The intermediate `.RData` files from steps 1, 2 and 5 (about 120 MB in total) are not included in this archive; the scripts above recreate them.
@@ -116,6 +120,7 @@ All code is written in R. The code was last run with R 4.5.1 and the following p
 | `gstat` | 2.1.4 | IDW interpolation for maps |
 | `rnaturalearth`, `rnaturalearthdata`, `rnaturalearthhires` | 1.1.0, 1.0.0, 1.0.0.9000 | US state boundaries |
 | `ggplot2`, `tidyverse` | 4.0.0, 2.0.0 | Plotting and data manipulation |
+| `patchwork`, `ragg` | 1.3.2, 1.5.0 | Multi-panel figures and TIFF output |
 | `spam` | 2.11.1 | Generating the Gaussian random fields |
 
 Install with:
@@ -123,7 +128,7 @@ Install with:
 ```r
 install.packages(c("spatstat", "mgcv", "gratia", "sf", "gstat",
                    "rnaturalearth", "rnaturalearthdata", "ggplot2",
-                   "tidyverse", "spam", "remotes"))
+                   "tidyverse", "spam", "patchwork", "ragg", "remotes"))
 remotes::install_github("ropensci/rnaturalearthhires")
 ```
 
