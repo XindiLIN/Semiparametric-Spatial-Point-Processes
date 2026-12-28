@@ -42,7 +42,7 @@ results_df <- data.frame(
 )
 
 print(results_df)
-write.csv(results_df, "output/PFAS/inference_results.csv", row.names = FALSE)
+write.csv(results_df, "output/PFAS/Table_4_inference_results.csv", row.names = FALSE)
 
 ###### plot nuisance nonlinear effect
 p_nuisance <- draw(gamfit_semi, select = "s(Median.Earnings.Inflation.Adj.2020)", rug = FALSE, ci_alpha = 0) +

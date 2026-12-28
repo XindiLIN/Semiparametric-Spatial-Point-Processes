@@ -1,3 +1,10 @@
+if (!requireNamespace("remotes", quietly = TRUE)) {
+  install.packages("remotes")
+}
+if (!requireNamespace("rnaturalearthhires", quietly = TRUE)) {
+  remotes::install_github("ropensci/rnaturalearthhires")
+}
+
 library(spatstat)
 library(ggplot2)
 library(rnaturalearth)
@@ -9,13 +16,6 @@ library(stats)
 library(tidyverse)
 library(gratia)
 source('code/simulation/semi_spp_functions.R')
-
-if (!requireNamespace("remotes", quietly = TRUE)) {
-  install.packages("remotes")
-}
-if (!requireNamespace("rnaturalearthhires", quietly = TRUE)) {
-  remotes::install_github("ropensci/rnaturalearthhires")
-}
 
 #### load data
 df_IPP = read.csv("data/PFAS/IPP Ready Model Data.csv")
@@ -30,17 +30,21 @@ PA_states_geometry <- usa_states[usa_states$name %in% PA_states, ]
 df_PA <- df_IPP %>%
   filter(STUSPS %in% state.abb[match(PA_states, state.name)])
 
-###### draw locations of PFAS
+###### draw locations of PFAS (Figure 1, bottom left)
 sf_PFAS = st_as_sf(df_IPP, coords = c("Longitude", "Latitude"), crs = 4326)
 
 us_mainland <- usa_states[!usa_states$name %in% c("Alaska", "Hawaii"), ]
 us_mainland_ll <- st_transform(us_mainland, crs = 4326)
-ggplot() +
+p_locations <- ggplot() +
   geom_sf(data = us_mainland_ll, fill = 'ivory', color = 'grey80') +
   geom_sf(data = PA_states_geometry, fill = NA, color = "green", linewidth = 0.6) +
   geom_sf(data = sf_PFAS[sf_PFAS$Concentration < 8, ], color = 'grey', size = 0.05) +
   geom_sf(data = sf_PFAS[sf_PFAS$Concentration >= 8, ], color = 'darkred', size = 0.05) +
   theme_void()
+
+print(p_locations)
+ggsave("output/PFAS/pfas_measurement_locations.png", plot = p_locations,
+       width = 10, height = 6, dpi = 300)
 
 # Find locations where PFAS concentration >= 8 ppt
 PFAS_threshold = 8

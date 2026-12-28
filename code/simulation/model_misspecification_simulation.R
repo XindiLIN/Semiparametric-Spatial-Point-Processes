@@ -1,4 +1,4 @@
-#### generate Table of the simulation result of model comparison/misspecification in the manuscript.
+#### generate Table 3 (model mis-specification) of the manuscript.
 #### system.time() user: 11179.098    system: 1183.815   elapsed: 12647.875 
 #### takes about 3.105 hours to run
 #### implemented on macbook pro 13.3 inch with M1 chip and 8G memory, macOS Ventura Versioin, 13.4.1(c)
@@ -98,5 +98,5 @@ bias = bias * 100
 # output and save the table
 Table_4 = data.frame(Window = window,Process = process,Model=model,Bias = bias, rMSE = rMSE,
                      meanSE = meanSE,CP90=CP90,CP95=CP95)
-write.csv(Table_4, "output/simulation/model_misspecification_results.csv", row.names=FALSE)
+write.csv(Table_4, "output/simulation/Table_3_model_misspecification_results.csv", row.names=FALSE)
 

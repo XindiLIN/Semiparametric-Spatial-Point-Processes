@@ -1,4 +1,4 @@
-#### generate Table of the simulation result of log-Gaussian Cox processes in the manuscript
+#### generate Table 2 (log-Gaussian Cox processes) of the manuscript; set method = "mpl" for the quadrature rows of Supplementary Table 2
 #### system times: user: 28392.074 seconds, system: 4920.887, elapsed: 35749.550 
 #### takes about 9.93 hours to run 
 #### implemented on macbook pro 13.3 inch with M1 chip and 8G memory, macOS Ventura Versioin, 13.4.1(c)
@@ -9,7 +9,7 @@ seed=1
 iter=1000
 print_t = 100
 clusters = "LGCP"
-method = "logi"
+method = "logi" # "logi": logistic approximation (Table 2); "mpl": quadrature approximation (Supplementary Table 2)
 ppmodel = "semi"
 alpha = 400
 theta = 0.3
@@ -122,5 +122,5 @@ Table_3 = data.frame(Window = window,Covar = covar,Nuisance = nuisance,Bias = bi
                      meanSE = meanSE,meanSE_star = meanSE_knownpcf,
                      CP90=CP90,CP90_star = CP90_knownpcf,
                      CP95=CP95,CP95_star = CP95_knownpcf)
-write.csv(Table_3, "output/simulation/lgcp_simulation_results.csv", row.names=FALSE)
+write.csv(Table_3, paste0("output/simulation/Table_2_lgcp_simulation_results_", method, ".csv"), row.names=FALSE)
 

@@ -1,4 +1,4 @@
-#### generate Table of the simulation result of Poisson processes in the manuscript
+#### generate Table 1 (Poisson processes) of the manuscript; set method = "mpl" for the quadrature rows of Supplementary Table 1
 #### system.time: user: 12062.444  system: 182.741   elapsed: 12258.322 
 #### takes about 3.35 hours 
 #### implemented on macbook pro 13.3 inch with M1 chip and 8G memory, macOS Ventura Versioin, 13.4.1(c)
@@ -11,7 +11,7 @@ print_t = 100 # report the summary every `print_t` simulations
 
 pcfknown = FALSE
 clusters = "Poisson"
-method = "logi"
+method = "logi" # "logi": logistic approximation (Table 1); "mpl": quadrature approximation (Supplementary Table 1)
 ppmodel = "semi"
 alpha = 400
 theta = 0.3
@@ -103,5 +103,5 @@ bias = bias * 100
 
 # output and save the table
 Table_2 = data.frame(Window = window,Covar = covar,Nuisance = nuisance,Bias = bias, rMSE = rMSE,meanSE = meanSE,CP90=CP90,CP95=CP95)
-write.csv(Table_2, "output/simulation/poisson_simulation_results.csv", row.names=FALSE)
+write.csv(Table_2, paste0("output/simulation/Table_1_poisson_simulation_results_", method, ".csv"), row.names=FALSE)
 
